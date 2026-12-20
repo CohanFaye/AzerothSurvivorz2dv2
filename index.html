@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="./favicon.ico" />
+    <title>Azeroth Survivorz 2d</title>
+    <meta name="description" content="A Vampire Survivors-style dark-fantasy action game set across 24 World of Warcraft zones with 13 classes, 26 races, talent trees, tier armor sets, and 10-minute boss runs." />
+    <meta property="og:title" content="Azeroth Survivorz 2d" />
+    <meta property="og:description" content="A Vampire Survivors-style dark-fantasy action game set across 24 World of Warcraft zones with 13 classes, 26 races, talent trees, tier armor sets, and 10-minute boss runs." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style>html,body{margin:0;background:#07090f;color:#f1f5f9;font-family:'Plus Jakarta Sans',system-ui,sans-serif;}</style>
+  </head>
+  <body data-state="title">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+    <!-- STATIC_FALLBACK_START -->
+    <script>
+      (function () {
+        var booted = false;
+        function showDiagnostic(title, detail) {
+          var root = document.getElementById('root');
+          if (!root || root.children.length > 0) return;
+          root.innerHTML =
+            '<div style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;">' +
+            '<div style="max-width:520px;background:#0d111a;border:1px solid rgba(201,151,44,0.4);border-radius:16px;padding:28px;font-family:system-ui,sans-serif;">' +
+            '<h1 style="margin:0 0 10px;font-family:Cinzel,Georgia,serif;color:#f5d47a;font-size:22px;">' + title + '</h1>' +
+            '<p style="margin:0;font-size:13px;line-height:1.6;color:#cbd5e1;word-break:break-word;">' + detail + '</p>' +
+            '</div></div>';
+        }
+        function tryDocsOrError(reason) {
+          if (location.protocol !== 'file:') {
+            fetch('./docs/index.html', { method: 'HEAD' })
+              .then(function (d) {
+                if (d.ok) location.replace('./docs/index.html');
+                else showDiagnostic('Azeroth Survivorz 2d', reason);
+              })
+              .catch(function () {
+                showDiagnostic('Azeroth Survivorz 2d', reason);
+              });
+            return;
+          }
+          showDiagnostic('Azeroth Survivorz 2d', reason);
+        }
+        function loadStaticBundle() {
+          if (booted) return;
+          var root = document.getElementById('root');
+          if (root && root.children.length > 0) return;
+          booted = true;
+          window.addEventListener('error', function (ev) {
+            var r = document.getElementById('root');
+            if (!r || r.children.length > 0) return;
+            var msg = (ev && ev.message) ? String(ev.message) : 'Script error while starting the game.';
+            showDiagnostic('Startup Error', msg);
+          });
+          var link = document.createElement('link');
+          link.rel = 'stylesheet';
+          link.href = './app.bundle.css';
+          document.head.appendChild(link);
+          var script = document.createElement('script');
+          script.src = './app.bundle.js';
+          script.defer = true;
+          script.onerror = function () {
+            tryDocsOrError(
+              'Could not load <code>app.bundle.js</code> from the same folder as <code>index.html</code>. Make sure you uploaded <code>index.html</code>, <code>app.bundle.js</code>, and <code>app.bundle.css</code> from the extracted ZIP into your GitHub repository root.'
+            );
+          };
+          document.body.appendChild(script);
+          setTimeout(function () {
+            var r = document.getElementById('root');
+            if (!r || r.children.length > 0) return;
+            tryDocsOrError(
+              'The game script did not finish starting. Check your browser console (F12) for errors and confirm <code>app.bundle.js</code> and <code>app.bundle.css</code> are uploaded next to <code>index.html</code>.'
+            );
+          }, 4000);
+        }
+        var rawSrc = document.querySelector('script[src="/src/main.tsx"]');
+        if (!rawSrc) return;
+        rawSrc.addEventListener('error', loadStaticBundle);
+        if (location.protocol === 'file:') {
+          loadStaticBundle();
+          return;
+        }
+        setTimeout(function () {
+          var root = document.getElementById('root');
+          if (root && root.children.length > 0) return;
+          fetch(rawSrc.getAttribute('src'), { method: 'GET' })
+            .then(function (r) {
+              var ct = (r.headers.get('content-type') || '').toLowerCase();
+              if (r.ok && ct.indexOf('javascript') !== -1) return;
+              loadStaticBundle();
+            })
+            .catch(loadStaticBundle);
+        }, 400);
+      })();
+    </script>
+    <!-- STATIC_FALLBACK_END -->
+  </body>
+</html>
